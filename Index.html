@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catálogo Cunha'sPel - Gestão + COMPRA MINIMA R$150.00 </title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; background: #f0f4f9; color: #003366; display: flex; flex-direction: column; min-height: 10vh; }
+  header {
+    background-color: #0055ff; color: white;
+    padding: 1em; text-align:center;
+  }
+  header img { max-width:150px; margin-bottom:10px; }
+  header h1 { margin:0; font-size:1.8em; }
+
+  /* Aviso de Entrega */
+  .delivery-notice {
+    background-color: #ffc107;
+    color: #333;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 2px solid #ff9800;
+  }
+
+  /* Abas */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0 10px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 20px;
+    background: #0055ff;
+    color: white;
+    border: none;
+    border-radius: 5px 5px 0 0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+  .tab-btn.active,
+  .tab-btn:hover {
+    background-color: #003bb5;
+  }
+
+  .tab-content {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    border-radius: 0 8px 8px 8px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+    display: none;
+    flex-grow: 1;
+  }
+  .tab-content.active {
+    display: block;
+  }
+
+  /* Categoria filtro no catálogo */
+  .category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+  }
+  .category-filters button {
+    padding: 8px 15px;
+    background-color: #0055ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  .category-filters button.active,
+  .category-filters button:hover {
+    background-color: #003bb5;
+  }
+
+  /* Produtos grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+  }
+  .product-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: #eee;
+  }
+  .product-info {
+    padding: 15px;
+    flex-grow: 1;
+  }
+  .product-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 0 0 10px;
+    color: #0055ff;
+  }
+  .product-price {
+    font-size: 1.1em;
+    color: #003bb5;
+    margin: 0;
+    font-weight: bold;
+  }
+  .product-description {
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 5px;
+  }
+  .add-to-cart-btn {
+    background-color: #0055ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 10px auto 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+  }
+  .add-to-cart-btn:hover {
+    background-color: #003bb5;
+  }
+
+  /* Lista e edição produtos */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  table th, table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+  }
+  table th {
+    background-color: #0055ff;
+    color: white;
+  }
+  .edit-btn, .delete-btn {
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+    border: none;
+    margin: 0 2px;
+  }
+  .edit-btn { background-color: #28a745; }
+  .delete-btn { background-color: #dc3545; }
+
+  /* Formulário de produtos */
+  .form-group {
+    margin-bottom: 10px;
+  }
+  .form-group label {
+    font-weight: bold;
+    color: #0055ff;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  .btn-primary {
+    background-color: #0055ff;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+  .btn-primary:hover {
+    background-color: #003bb5;
+  }
+  .btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+  .btn-secondary:hover {
+    background-color: #5a6268;
+  }
+
+  /* Mensagens */
+  .message {
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+  }
+  .message.success {
+    background-color: #d4edda;
+    color: #155724;
+  }
+  .message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+
+  /* Area planilha online */
+  .sheets-section {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 2px solid #0055ff;
+  }
+  .sheets-section h3 {
+    color: #0055ff;
+    margin-top: 0;
+  }
+  .sheets-section textarea {
+    width: 100%;
+    height: 100px;
+    font-family: monospace;
+    font-size: 14px;
+  }
+  .sheets-section button {
+    margin-top: 10px;
+  }
+  .sheets-status {
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+    font-weight: bold;
+  }
+  .sheets-status.loading {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+  .sheets-status.success {
+    background-color: #d4edda;
+    color: #155724;
+  }
+  .sheets-status.error {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+  .upload-section {
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 2px solid #0055ff;
+  }
+  .upload-section h3 {
+    color: #0055ff;
+    margin-top: 0;
+  }
+
+  /* Carrinho fixo no canto */
+  .cart-summary {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #0055ff;
+    color: white;
+    padding: 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    align-items: center;
+    gap: 10px;
+    z-index: 999;
+  }
+  .cart-count { background-color: #dc3545; color: white; border-radius: 50%; padding: 5px 10px; font-size: 0.9em; margin-left: 10px; }
+
+  /* Modal carrinho */
+  .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); justify-content: center; align-items: center; }
+  .modal-content { background-color: #fefefe; padding: 20px; border: 1px solid #888; width: 90%; max-width: 600px; border-radius: 8px; max-height: 90vh; overflow-y: auto; }
+  .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+  .close-btn:hover, .close-btn:focus { color: black; text-decoration: none; }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 6px;
+  }
+  .cart-item p { margin: 0; }
+  .qty-controls {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .qty-btn {
+    background: #0055ff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 18px;
+    text-align: center;
+  }
+  .qty-btn:hover {
+    background: #003bb5;
+  }
+
+  .form-section {
+    margin-top: 15px;
+  }
+  .form-section label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+    color: #0055ff;
+  }
+  .form-section input, .form-section select, .form-section textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  .form-section textarea {
+    resize: vertical;
+  }
+  #finalize-whatsapp {
+    background-color: #25D366;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 1.1em;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 100%;
+  }
+  #finalize-whatsapp:hover {
+    background-color: #128C7E;
+  }
+
+  /* Estilos para o footer */
+  footer {
+    background-color: #f0f4f9;
+    padding: 20px;
+    text-align: center;
+    color: #555;
+    border-top: 1px solid #ddd;
+    margin-top: auto; /* Empurra o footer para o final da página */
+  }
+  footer img {
+    max-width: 150px; /* Ajuste o tamanho conforme necessário */
+    height: auto;
+    display: block;
+    margin: 0 auto 10px;
+  }
+  footer p {
+    margin: 5px auto 0;
+    font-size: 1em;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://drive.google.com/uc?export=view&id=14nEJ6bCc4NH_jayEhAKs2HBDNrT2G_E3" alt="Logo Cunha'sPel" />
+  <h1>Cunha'sPel - Catálogo + Carrinho</h1>
+</header>
+
+<div class="delivery-notice">
+  Entregas a partir de R$ 150,00
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="catalog">Catálogo</button>
+  <button class="tab-btn" data-tab="add-product">Adicionar Produto</button>
+  <button class="tab-btn" data-tab="upload-csv">Upload Local CSV</button>
+  <button class="tab-btn" data-tab="copy-code">Copiar Código</button>
+</div>
+
+<div id="catalog" class="tab-content active">
+  <div class="category-filters">
+    <button data-category="Todos" class="active">Todos</button>
+    <button data-category="Limpeza">Limpeza</button>
+    <button data-category="Descartáveis">Descartáveis</button>
+    <button data-category="Laticínios">Laticínios</button>
+    <button data-category="Doces">Doces</button>
+    <button data-category="Grãos">Grãos</button>
+    <button data-category="Outros">Outros</button>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</div>
+
+<div id="add-product" class="tab-content">
+  <h2>Área Administrativa</h2>
+  <div id="login-area-add">
+    <p>Para acessar, informe a senha:</p>
+    <input type="password" id="admin-password-add" placeholder="Senha" />
+    <button id="login-btn-add" class="btn-primary">Entrar</button>
+    <p id="login-msg-add" style="color:red;"></p>
+  </div>
+
+  <div id="admin-panel-add" style="display:none;">
+    <h3>Adicionar / Editar Produto</h3>
+    <form id="product-form">
+      <input type="hidden" id="edit-product-id" />
+      <div class="form-group">
+        <label for="product-name">Nome do produto</label>
+        <input type="text" id="product-name" required />
+      </div>
+      <div class="form-group">
+        <label for="product-price">Preço (R$)</label>
+        <input type="number" step="0.01" id="product-price" required />
+      </div>
+      <div class="form-group">
+        <label for="product-description">Descrição</label>
+        <textarea id="product-description" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="product-photo">URL da Foto</label>
+        <input type="url" id="product-photo" />
+      </div>
+      <div class="form-group">
+        <label for="product-category">Categoria</label>
+        <select id="product-category" required>
+          <option value="">-- Selecione --</option>
+          <option value="Limpeza">Limpeza</option>
+          <option value="Descartáveis">Descartáveis</option>
+          <option value="Laticínios">Laticínios</option>
+          <option value="Doces">Doces</option>
+          <option value="Grãos">Grãos</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">Salvar Produto</button>
+      <button type="button" id="cancel-edit" class="btn-secondary" style="display:none;">Cancelar</button>
+    </form>
+
+    <h3 style="margin-top:40px;">Produtos Cadastrados</h3>
+    <table id="products-table">
+      <thead>
+        <tr>
+          <th>Nome</th><th>Preço</th><th>Categoria</th><th>Ações</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <hr style="margin:40px 0;" />
+
+    <div class="sheets-section">
+      <h3>🔗 Carga Remota (CSV)</h3>
+
+      <div class="form-group">
+        <label for="sheets-csv-url">URL da planilha</label>
+        <input type="url" id="sheets-csv-url" placeholder="Cole o link de compartilhamento da planilha aqui" />
+      </div>
+      <button id="save-sheets-url-btn" class="btn-primary">Salvar URL</button>
+
+      <div id="sheets-status" class="sheets-status" style="display:none;"></div>
+      <p id="current-sheets-url-display"><strong>URL atual:</strong> Não configurado.</p>
+
+      <button id="load-from-sheets-btn" class="btn-primary">📥 Carregar Produtos</button>
+      <button id="sync-sheets-btn" class="btn-secondary">🔄 Sincronizar</button>
+
+      <p style="margin-top:15px; color:#555; font-size:0.9em;">
+        Esta opção requer que o link da planilha no Google Drive esteja com permissão de "qualquer pessoa com o link pode visualizar".
+      </p>
+    </div>
+
+    <hr style="margin:20px 0;" />
+
+    <h4>Backup Local (CSV)</h4>
+    <p>Backup dos produtos atuais para salvar localmente:</p>
+    <textarea id="csv-backup" readonly></textarea>
+    <button id="copy-csv-btn" class="btn-primary">Copiar CSV</button>
+
+    <hr style="margin:40px 0;" />
+
+    <h3>Alterar Senha de Acesso</h3>
+    <form id="password-form">
+      <div class="form-group">
+        <label for="current-password">Senha atual</label>
+        <input type="password" id="current-password" required />
+      </div>
+      <div class="form-group">
+        <label for="new-password">Nova senha</label>
+        <input type="password" id="new-password" required />
+      </div>
+      <div class="form-group">
+        <label for="confirm-password">Confirmar nova senha</label>
+        <input type="password" id="confirm-password" required />
+      </div>
+      <button type="submit" class="btn-primary">Alterar Senha</button>
+    </form>
+    <p id="password-msg"></p>
+  </div>
+</div>
+
+<div id="upload-csv" class="tab-content">
+  <h2>Área Administrativa - Upload Local</h2>
+  <div id="login-area-upload">
+    <p>Para acessar, informe a senha:</p>
+    <input type="password" id="admin-password-upload" placeholder="Senha" />
+    <button id="login-btn-upload" class="btn-primary">Entrar</button>
+    <p id="login-msg-upload" style="color:red;"></p>
+  </div>
+  <div id="admin-panel-upload" style="display:none;">
+    <div class="upload-section">
+      <h3>⬆️ Carregar Produtos de um Arquivo CSV Local</h3>
+      <p>Selecione um arquivo `.csv` do seu computador para atualizar o catálogo.</p>
+      <div class="form-group">
+        <label for="local-csv-file">Arquivo CSV</label>
+        <input type="file" id="local-csv-file" accept=".csv" />
+      </div>
+      <button id="upload-local-csv-btn" class="btn-primary">Carregar e Substituir Produtos</button>
+      <div id="upload-status" class="sheets-status" style="display:none;"></div>
+      <p style="margin-top:15px; color:#555; font-size:0.9em;">
+        O arquivo CSV deve ter as colunas: `id`, `nome`, `preco`, `descricao`, `foto`, `categoria`.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div id="copy-code" class="tab-content">
+  <h2>Copiar Código HTML Completo</h2>
+  <div id="login-area-copy">
+    <p>Para acessar, informe a senha:</p>
+    <input type="password" id="admin-password-copy" placeholder="Senha" />
+    <button id="login-btn-copy" class="btn-primary">Entrar</button>
+    <p id="login-msg-copy" style="color:red;"></p>
+  </div>
+  <div id="admin-panel-copy" style="display:none;">
+    <p>Use o botão abaixo para copiar o código HTML completo da página.</p>
+    <button id="copy-full-code-btn" class="btn-primary">Copiar Código</button>
+    <textarea id="full-code-textarea" rows="20" style="width:100%; margin-top:15px;"></textarea>
+  </div>
+</div>
+
+<div id="cart-summary" class="cart-summary" title="Ver Carrinho" style="display:none;">
+  🛒 Carrinho (<span id="cart-count">0</span>)
+</div>
+
+<div id="cart-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title" aria-hidden="true">
+  <div class="modal-content">
+    <span class="close-btn" aria-label="Fechar">&times;</span>
+    <h2 id="cart-modal-title">Seu Pedido</h2>
+    <div id="cart-items"></div>
+    <p><strong>Total:</strong> <span id="cart-total">R$ 0,00</span></p>
+
+    <hr />
+    <h3>Endereço de Entrega</h3>
+    <div class="form-section">
+      <label for="endereco-rua">Rua</label>
+      <input type="text" id="endereco-rua" placeholder="Rua" />
+    </div>
+    <div class="form-section">
+      <label for="endereco-numero">Número</label>
+      <input type="text" id="endereco-numero" placeholder="Número" />
+    </div>
+    <div class="form-section">
+      <label for="endereco-bairro">Bairro</label>
+      <input type="text" id="endereco-bairro" placeholder="Bairro" />
+    </div>
+    <div class="form-section">
+      <label for="endereco-cidade">Cidade</label>
+      <input type="text" id="endereco-cidade" placeholder="Cidade" />
+    </div>
+    <div class="form-section">
+      <label for="endereco-municipio">Município</label>
+      <input type="text" id="endereco-municipio" placeholder="Município" />
+    </div>
+    <div class="form-section">
+      <label for="endereco-referencia">Ponto de Referência</label>
+      <input type="text" id="endereco-referencia" placeholder="Ponto de Referência" />
+    </div>
+    <div class="form-section">
+      <label for="nome-solicitante">Nome do Solicitante</label>
+      <input type="text" id="nome-solicitante" placeholder="Nome" />
+    </div>
+
+    <hr />
+    <h3>Forma de Pagamento</h3>
+    <div class="form-section" style="display:flex; gap:10px; flex-wrap: wrap;">
+      <button type="button" class="payment-btn btn-primary" data-payment="Dinheiro">Dinheiro</button>
+      <button type="button" class="payment-btn btn-primary" data-payment="Pix">Pix</button>
+      <button type="button" class="payment-btn btn-primary" data-payment="Débito">Débito</button>
+      <button type="button" class="payment-btn btn-primary" data-payment="Crédito">Crédito</button>
+      <button type="button" class="payment-btn btn-primary" data-payment="Cliente">Cliente</button>
+    </div>
+
+    <button id="finalize-whatsapp" disabled>Finalizar Pedido no WhatsApp</button>
+  </div>
+</div>
+
+<footer>
+    <img src="https://drive.google.com/uc?export=view&id=14nEJ6bCc4NH_jayEhAKs2HBDNrT2G_E3" alt="Logo Cunha'sPel" />
+    <p>Entregas a partir de R$ 150,00</p>
+</footer>
+
+<script>
+(() => {
+  // --- Configurações ---
+  const STORAGE_PRODUCTS_KEY = 'cunhapel_products';
+  const STORAGE_PASS_KEY = 'cunhapel_admin_pass';
+  const STORAGE_CART_KEY = 'cunhapel_cart';
+  const STORAGE_SHEETS_URL_KEY = 'cunhapel_sheets_url';
+
+  // Número WhatsApp da Cunha'sPel
+  const WHATSAPP_NUMBER = '5522999787210';
+
+  // --- Estado ---
+  let products = [];
+  let cart = {};
+  let adminPassword = localStorage.getItem(STORAGE_PASS_KEY) || '1234';
+  let sheetsCsvUrl = localStorage.getItem(STORAGE_SHEETS_URL_KEY) || '';
+  let selectedCategory = 'Todos';
+  let selectedPayment = null;
+  let autoSyncInterval = null;
+
+  // --- Elementos ---
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+  const productsGrid = document.getElementById('products-grid');
+  const cartSummary = document.getElementById('cart-summary');
+  const cartCount = document.getElementById('cart-count');
+  const cartModal = document.getElementById('cart-modal');
+  const closeBtn = cartModal.querySelector('.close-btn');
+  const cartItemsDiv = document.getElementById('cart-items');
+  const cartTotalSpan = document.getElementById('cart-total');
+  const finalizeBtn = document.getElementById('finalize-whatsapp');
+
+  // Admin elements (Adicionar Produto)
+  const loginAreaAdd = document.getElementById('login-area-add');
+  const adminPanelAdd = document.getElementById('admin-panel-add');
+  const loginBtnAdd = document.getElementById('login-btn-add');
+  const loginMsgAdd = document.getElementById('login-msg-add');
+  const adminPassInputAdd = document.getElementById('admin-password-add');
+
+  // Admin elements (Upload Local CSV)
+  const loginAreaUpload = document.getElementById('login-area-upload');
+  const adminPanelUpload = document.getElementById('admin-panel-upload');
+  const loginBtnUpload = document.getElementById('login-btn-upload');
+  const loginMsgUpload = document.getElementById('login-msg-upload');
+  const adminPassInputUpload = document.getElementById('admin-password-upload');
+  const localCsvFile = document.getElementById('local-csv-file');
+  const uploadLocalCsvBtn = document.getElementById('upload-local-csv-btn');
+  const uploadStatus = document.getElementById('upload-status');
+
+  // Admin elements (Copiar Código)
+  const loginAreaCopy = document.getElementById('login-area-copy');
+  const adminPanelCopy = document.getElementById('admin-panel-copy');
+  const loginBtnCopy = document.getElementById('login-btn-copy');
+  const loginMsgCopy = document.getElementById('login-msg-copy');
+  const adminPassInputCopy = document.getElementById('admin-password-copy');
+  const fullCodeTextarea = document.getElementById('full-code-textarea');
+  const copyFullCodeBtn = document.getElementById('copy-full-code-btn');
+
+  const productForm = document.getElementById('product-form');
+  const editProductIdInput = document.getElementById('edit-product-id');
+  const nameInput = document.getElementById('product-name');
+  const priceInput = document.getElementById('product-price');
+  const descInput = document.getElementById('product-description');
+  const photoInput = document.getElementById('product-photo');
+  const categoryInput = document.getElementById('product-category');
+  const cancelEditBtn = document.getElementById('cancel-edit');
+
+  const productsTableBody = document.querySelector('#products-table tbody');
+
+  const csvBackupTextarea = document.getElementById('csv-backup');
+  const copyCsvBtn = document.getElementById('copy-csv-btn');
+
+  // Elementos da planilha online
+  const sheetsCsvUrlInput = document.getElementById('sheets-csv-url');
+  const saveSheetsUrlBtn = document.getElementById('save-sheets-url-btn');
+  const currentSheetsUrlDisplay = document.getElementById('current-sheets-url-display');
+  const loadFromSheetsBtn = document.getElementById('load-from-sheets-btn');
+  const syncSheetsBtn = document.getElementById('sync-sheets-btn');
+  const sheetsStatus = document.getElementById('sheets-status');
+
+  const passwordForm = document.getElementById('password-form');
+  const currentPasswordInput = document.getElementById('current-password');
+  const newPasswordInput = document.getElementById('new-password');
+  const confirmPasswordInput = document.getElementById('confirm-password');
+  const passwordMsg = document.getElementById('password-msg');
+
+  // Endereço e pagamento (modal)
+  const enderecoRua = document.getElementById('endereco-rua');
+  const enderecoNumero = document.getElementById('endereco-numero');
+  const enderecoBairro = document.getElementById('endereco-bairro');
+  const enderecoCidade = document.getElementById('endereco-cidade');
+  const enderecoMunicipio = document.getElementById('endereco-municipio');
+  const enderecoReferencia = document.getElementById('endereco-referencia');
+  const nomeSolicitante = document.getElementById('nome-solicitante');
+  const paymentButtons = document.querySelectorAll('.payment-btn');
+
+  // --- Funções utilitárias ---
+  function saveProducts() {
+    localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(products));
+    exportCSV();
+  }
+  function loadProducts() {
+    const saved = localStorage.getItem(STORAGE_PRODUCTS_KEY);
+    if(saved) {
+      try {
+        products = JSON.parse(saved);
+      } catch {
+        products = [];
+      }
+    } else {
+      products = [];
+    }
+  }
+  function saveCart() {
+    localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+  }
+  function loadCart() {
+    const saved = localStorage.getItem(STORAGE_CART_KEY);
+    if(saved) {
+      try {
+        cart = JSON.parse(saved);
+      } catch {
+        cart = {};
+      }
+    } else {
+      cart = {};
+    }
+  }
+  function formatPrice(price) {
+    const n = Number(price);
+    if (isNaN(n)) return 'R$ 0,00';
+    return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  // Função para processar o texto CSV
+  function parseCSV(csvText) {
+    const lines = csvText.split('\n');
+    const newProducts = [];
+    
+    // Pular a primeira linha (cabeçalho)
+    for(let i = 1; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if(!line) continue;
+      
+      // Dividir por vírgula, respeitando aspas
+      const parts = line.match(/(?:[^,"]+|"[^"]*")+/g);
+      if(!parts || parts.length < 6) continue;
+      
+      let [id, nome, preco, descricao, foto, categoria] = parts.map(part => 
+        part.replace(/^"|"$/g, '').trim()
+      );
+
+      preco = parseFloat(
+        (preco || '')
+          .toString()
+          .replace(/\s/g, '')
+          .replace(/^R\$\s?/, '')
+          .replace(',', '.')
+      );
+      
+      if(!id || !nome || isNaN(preco) || !categoria) continue;
+      
+      newProducts.push({
+        id: id,
+        name: nome,
+        price: preco,
+        description: descricao || '',
+        photo: foto || '',
+        category: categoria
+      });
+    }
+    
+    return newProducts;
+  }
+
+  // --- Funções da Planilha Online ---
+  function updateSheetsUrlDisplay() {
+    if (sheetsCsvUrl) {
+      currentSheetsUrlDisplay.textContent = `URL atual: ${sheetsCsvUrl}`;
+      loadFromSheetsBtn.disabled = false;
+      syncSheetsBtn.disabled = false;
+    } else {
+      currentSheetsUrlDisplay.textContent = `URL atual: Não configurado.`;
+      loadFromSheetsBtn.disabled = true;
+      syncSheetsBtn.disabled = true;
+    }
+  }
+
+  function saveSheetsUrl() {
+    const url = sheetsCsvUrlInput.value.trim();
+    if (url) {
+      let finalUrl = url;
+      // Converte o link de visualização do Google Sheets para um link de download de CSV
+      if (url.includes('docs.google.com/spreadsheets/d/')) {
+        const parts = url.match(/\/d\/([^/]+)\/edit/);
+        if (parts && parts[1]) {
+          const spreadsheetId = parts[1];
+          finalUrl = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/export?format=csv&gid=0`;
+        }
+      }
+
+      localStorage.setItem(STORAGE_SHEETS_URL_KEY, finalUrl);
+      sheetsCsvUrl = finalUrl;
+      updateSheetsUrlDisplay();
+      showSheetsStatus('✅ URL da planilha salva com sucesso!', 'success');
+      setTimeout(hideSheetsStatus, 3000);
+    } else {
+      showSheetsStatus('❌ Por favor, insira uma URL válida.', 'error');
+      setTimeout(hideSheetsStatus, 3000);
+    }
+  }
+
+  function showSheetsStatus(message, type = 'loading') {
+    sheetsStatus.textContent = message;
+    sheetsStatus.className = `sheets-status ${type}`;
+    sheetsStatus.style.display = 'block';
+  }
+
+  function hideSheetsStatus() {
+    sheetsStatus.style.display = 'none';
+  }
+
+  async function loadProductsFromSheets() {
+    if (!sheetsCsvUrl) {
+      showSheetsStatus('❌ Por favor, configure a URL da planilha primeiro.', 'error');
+      setTimeout(hideSheetsStatus, 5000);
+      return;
+    }
+    
+    try {
+      showSheetsStatus('🔄 Carregando produtos do Google Drive...', 'loading');
+      
+      const response = await fetch(sheetsCsvUrl);
+      if (!response.ok) {
+        throw new Error(`Erro HTTP: ${response.status}`);
+      }
+      
+      const csvText = await response.text();
+      const newProducts = parseCSV(csvText);
+      
+      products = newProducts;
+      saveProducts();
+      renderProductsTable();
+      renderCatalog();
+      
+      showSheetsStatus(`✅ ${newProducts.length} produtos carregados com sucesso!`, 'success');
+      setTimeout(hideSheetsStatus, 3000);
+      
+    } catch (error) {
+      console.error('Erro ao carregar do Google Drive:', error);
+      showSheetsStatus('❌ Erro ao carregar. Verifique o link e as permissões de acesso.', 'error');
+      setTimeout(hideSheetsStatus, 5000);
+    }
+  }
+
+  function startAutoSync() {
+    if (autoSyncInterval) {
+      clearInterval(autoSyncInterval);
+    }
+    
+    if (!sheetsCsvUrl) {
+        showSheetsStatus('❌ Sincronização não pode ser ativada. Link do Drive não configurado.', 'error');
+        setTimeout(hideSheetsStatus, 5000);
+        return;
+    }
+    
+    autoSyncInterval = setInterval(async () => {
+      try {
+        await loadProductsFromSheets();
+      } catch (error) {
+        console.error('Erro na sincronização automática:', error);
+      }
+    }, 30000); // Sincronizar a cada 30 segundos
+    
+    showSheetsStatus('🔄 Sincronização automática ativada (30s)', 'success');
+    setTimeout(hideSheetsStatus, 3000);
+  }
+
+  function stopAutoSync() {
+    if (autoSyncInterval) {
+      clearInterval(autoSyncInterval);
+      autoSyncInterval = null;
+    }
+  }
+
+  // --- Funções de Upload Local ---
+  function showUploadStatus(message, type = 'loading') {
+    uploadStatus.textContent = message;
+    uploadStatus.className = `sheets-status ${type}`;
+    uploadStatus.style.display = 'block';
+  }
+  function hideUploadStatus() {
+    uploadStatus.style.display = 'none';
+  }
+
+  uploadLocalCsvBtn.addEventListener('click', () => {
+    const file = localCsvFile.files[0];
+    if (!file) {
+      showUploadStatus('❌ Por favor, selecione um arquivo CSV.', 'error');
+      setTimeout(hideUploadStatus, 3000);
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const csvText = e.target.result;
+      const newProducts = parseCSV(csvText);
+      
+      products = newProducts;
+      saveProducts();
+      renderProductsTable();
+      renderCatalog();
+
+      showUploadStatus(`✅ ${newProducts.length} produtos carregados do arquivo local!`, 'success');
+      setTimeout(hideUploadStatus, 3000);
+    };
+
+    reader.onerror = () => {
+      showUploadStatus('❌ Erro ao ler o arquivo.', 'error');
+      setTimeout(hideUploadStatus, 3000);
+    };
+
+    reader.readAsText(file);
+  });
+
+
+  // --- Renderização ---
+  function renderCatalog() {
+    let filtered = selectedCategory === 'Todos' ? products : products.filter(p => p.category === selectedCategory);
+    productsGrid.innerHTML = '';
+
+    if(filtered.length === 0) {
+      productsGrid.innerHTML = '<p>Nenhum produto encontrado nesta categoria.</p>';
+      return;
+    }
+
+    filtered.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <img src="${prod.photo || 'https://via.placeholder.com/250x200?text=Sem+Foto'}" alt="${prod.name}" />
+        <div class="product-info">
+          <h3 class="product-name">${prod.name}</h3>
+          <p class="product-price">${formatPrice(prod.price)}</p>
+          <p class="product-description">${prod.description || ''}</p>
+          <button class="add-to-cart-btn" data-id="${prod.id}">Adicionar ao Carrinho</button>
+        </div>
+      `;
+      productsGrid.appendChild(card);
+    });
+
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const id = e.target.getAttribute('data-id');
+        addToCart(id);
+      });
+    });
+  }
+
+  function renderProductsTable() {
+    productsTableBody.innerHTML = '';
+    if(products.length === 0) {
+      productsTableBody.innerHTML = '<tr><td colspan="4">Nenhum produto cadastrado.</td></tr>';
+      return;
+    }
+    products.forEach(prod => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${prod.name}</td>
+        <td>${formatPrice(prod.price)}</td>
+        <td>${prod.category}</td>
+        <td>
+          <button class="edit-btn" data-id="${prod.id}">Editar</button>
+          <button class="delete-btn" data-id="${prod.id}">Excluir</button>
+        </td>
+      `;
+      productsTableBody.appendChild(tr);
+    });
+
+    productsTableBody.querySelectorAll('.edit-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const id = e.target.getAttribute('data-id');
+        const prod = products.find(p => p.id === id);
+        if(!prod) return;
+        editProductIdInput.value = prod.id;
+        nameInput.value = prod.name;
+        priceInput.value = prod.price;
+        descInput.value = prod.description;
+        photoInput.value = prod.photo;
+        categoryInput.value = prod.category;
+        cancelEditBtn.style.display = 'inline-block';
+        setActiveTab('add-product');
+      });
+    });
+
+    productsTableBody.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if(!confirm('Confirma a exclusão deste produto?')) return;
+        const id = e.target.getAttribute('data-id');
+        products = products.filter(p => p.id !== id);
+        saveProducts();
+        renderProductsTable();
+        renderCatalog();
+      });
+    });
+  }
+
+  productForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const id = editProductIdInput.value || crypto.randomUUID();
+    const name = nameInput.value.trim();
+    const price = parseFloat(
+      (priceInput.value || '')
+        .toString()
+        .replace(/\s/g, '')
+        .replace(/^R\$\s?/, '')
+        .replace(',', '.')
+    );
+    const description = descInput.value.trim();
+    const photo = photoInput.value.trim();
+    const category = categoryInput.value;
+
+    if(!name || isNaN(price) || !category){
+      alert('Preencha os campos obrigatórios! (verifique o preço)');
+      return;
+    }
+
+    const existingIndex = products.findIndex(p => p.id === id);
+    if(existingIndex > -1){
+      products[existingIndex] = {id, name, price, description, photo, category};
+    } else {
+      products.push({id, name, price, description, photo, category});
+    }
+
+    saveProducts();
+    renderProductsTable();
+    renderCatalog();
+
+    productForm.reset();
+    editProductIdInput.value = '';
+    cancelEditBtn.style.display = 'none';
+  });
+
+  cancelEditBtn.addEventListener('click', () => {
+    productForm.reset();
+    editProductIdInput.value = '';
+    cancelEditBtn.style.display = 'none';
+  });
+
+  loginBtnAdd.addEventListener('click', () => {
+    const pass = adminPassInputAdd.value;
+    if(pass === adminPassword){
+      loginAreaAdd.style.display = 'none';
+      adminPanelAdd.style.display = 'block';
+      loginMsgAdd.textContent = '';
+      renderProductsTable();
+      updateSheetsUrlDisplay();
+    } else {
+      loginMsgAdd.textContent = 'Senha incorreta.';
+    }
+    adminPassInputAdd.value = '';
+  });
+
+  loginBtnUpload.addEventListener('click', () => {
+    const pass = adminPassInputUpload.value;
+    if(pass === adminPassword){
+      loginAreaUpload.style.display = 'none';
+      adminPanelUpload.style.display = 'block';
+      loginMsgUpload.textContent = '';
+    } else {
+      loginMsgUpload.textContent = 'Senha incorreta.';
+    }
+    adminPassInputUpload.value = '';
+  });
+
+  loginBtnCopy.addEventListener('click', () => {
+    const pass = adminPassInputCopy.value;
+    if(pass === adminPassword){
+      loginAreaCopy.style.display = 'none';
+      adminPanelCopy.style.display = 'block';
+      loginMsgCopy.textContent = '';
+      fullCodeTextarea.value = document.documentElement.outerHTML;
+    } else {
+      loginMsgCopy.textContent = 'Senha incorreta.';
+    }
+    adminPassInputCopy.value = '';
+  });
+
+  saveSheetsUrlBtn.addEventListener('click', saveSheetsUrl);
+  loadFromSheetsBtn.addEventListener('click', loadProductsFromSheets);
+  
+  syncSheetsBtn.addEventListener('click', () => {
+    if (autoSyncInterval) {
+      stopAutoSync();
+      syncSheetsBtn.textContent = '🔄 Sincronizar com Planilha';
+      syncSheetsBtn.className = 'btn-secondary';
+    } else {
+      startAutoSync();
+      syncSheetsBtn.textContent = '⏹️ Parar Sincronização';
+      syncSheetsBtn.className = 'btn-primary';
+    }
+  });
+
+  function exportCSV(){
+    if(products.length === 0) {
+      csvBackupTextarea.value = "";
+      return;
+    }
+    const header = '"id","nome","preco","descricao","foto","categoria"';
+    const csvLines = products.map(p => {
+      const esc = s => `"${(s||'').toString().replace(/"/g, '""')}"`;
+      return [p.id, p.name, Number(p.price).toFixed(2), p.description, p.photo, p.category].map(esc).join(',');
+    });
+    csvBackupTextarea.value = [header, ...csvLines].join('\n');
+  }
+  copyCsvBtn.addEventListener('click', () => {
+    csvBackupTextarea.select();
+    document.execCommand('copy');
+    alert('CSV copiado para a área de transferência!');
+  });
+
+  passwordForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const current = currentPasswordInput.value;
+    const novo = newPasswordInput.value;
+    const conf = confirmPasswordInput.value;
+
+    if(current !== adminPassword){
+      passwordMsg.textContent = 'Senha atual incorreta.';
+      passwordMsg.className = 'message error';
+      return;
+    }
+    if(novo.length < 4){
+      passwordMsg.textContent = 'A nova senha deve ter ao menos 4 caracteres.';
+      passwordMsg.className = 'message error';
+      return;
+    }
+    if(novo !== conf){
+      passwordMsg.textContent = 'Confirmação de senha não bate.';
+      passwordMsg.className = 'message error';
+      return;
+    }
+
+    adminPassword = novo;
+    localStorage.setItem(STORAGE_PASS_KEY, adminPassword);
+    passwordMsg.textContent = 'Senha alterada com sucesso!';
+    passwordMsg.className = 'message success';
+    passwordForm.reset();
+  });
+
+  // Botão para copiar o código HTML completo
+  copyFullCodeBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(fullCodeTextarea.value);
+      alert('Código copiado para a área de transferência!');
+    } catch (err) {
+      console.error('Falha ao copiar o código: ', err);
+      alert('Erro ao copiar o código. Tente selecionar e copiar manualmente.');
+    }
+  });
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-tab');
+      setActiveTab(tab);
+    });
+  });
+  function setActiveTab(tab){
+    tabButtons.forEach(b => b.classList.remove('active'));
+    tabContents.forEach(c => c.classList.remove('active'));
+
+    document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+    const activeTabContent = document.getElementById(tab);
+    activeTabContent.classList.add('active');
+
+    if (tab === 'add-product') {
+        if (adminPassInputAdd.value === adminPassword) {
+            loginAreaAdd.style.display = 'none';
+            adminPanelAdd.style.display = 'block';
+            renderProductsTable();
+            updateSheetsUrlDisplay();
+        } else {
+            loginAreaAdd.style.display = 'block';
+            adminPanelAdd.style.display = 'none';
+        }
+    } else if (tab === 'upload-csv') {
+        if (adminPassInputUpload.value === adminPassword) {
+            loginAreaUpload.style.display = 'none';
+            adminPanelUpload.style.display = 'block';
+        } else {
+            loginAreaUpload.style.display = 'block';
+            adminPanelUpload.style.display = 'none';
+        }
+    } else if (tab === 'copy-code') {
+        if (adminPassInputCopy.value === adminPassword) {
+            loginAreaCopy.style.display = 'none';
+            adminPanelCopy.style.display = 'block';
+            fullCodeTextarea.value = document.documentElement.outerHTML;
+        } else {
+            loginAreaCopy.style.display = 'block';
+            adminPanelCopy.style.display = 'none';
+        }
+    }
+  }
+
+  const categoryButtons = document.querySelectorAll('.category-filters button');
+  categoryButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      categoryButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedCategory = btn.getAttribute('data-category');
+      renderCatalog();
+    });
+  });
+
+  function updateCartDisplay() {
+    const totalItems = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+    cartCount.textContent = totalItems;
+    cartSummary.style.display = totalItems > 0 ? 'flex' : 'none';
+  }
+
+  function addToCart(productId) {
+    cart[productId] = (cart[productId] || 0) + 1;
+    saveCart();
+    updateCartDisplay();
+  }
+
+  function removeFromCart(productId) {
+    if(cart[productId]) {
+      cart[productId]--;
+      if(cart[productId] <= 0) {
+        delete cart[productId];
+      }
+      saveCart();
+    }
+    renderCartModal();
+    updateCartDisplay();
+  }
+
+  function renderCartModal() {
+    cartItemsDiv.innerHTML = '';
+    let total = 0;
+
+    if(Object.keys(cart).length === 0) {
+      cartItemsDiv.innerHTML = '<p>Carrinho vazio.</p>';
+      cartTotalSpan.textContent = 'R$ 0,00';
+      return;
+    }
+
+    Object.entries(cart).forEach(([productId, qty]) => {
+      const product = products.find(p => p.id === productId);
+      if(!product) return;
+
+      const itemTotal = product.price * qty;
+      total += itemTotal;
+
+      const cartItem = document.createElement('div');
+      cartItem.className = 'cart-item';
+      cartItem.innerHTML = `
+        <div>
+          <p><strong>${product.name}</strong></p>
+          <p>${formatPrice(product.price)} x ${qty} = ${formatPrice(itemTotal)}</p>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="removeFromCart('${productId}')">-</button>
+          <span>${qty}</span>
+          <button class="qty-btn" onclick="addToCart('${productId}')">+</button>
+        </div>
+      `;
+      cartItemsDiv.appendChild(cartItem);
+    });
+
+    cartTotalSpan.textContent = formatPrice(total);
+    updateFinalizeButton();
+  }
+
+  function updateFinalizeButton() {
+    const hasItems = Object.keys(cart).length > 0;
+    const hasAddress = enderecoRua.value && enderecoNumero.value && enderecoBairro.value;
+    const hasName = nomeSolicitante.value;
+    const hasPayment = selectedPayment;
+
+    finalizeBtn.disabled = !(hasItems && hasAddress && hasName && hasPayment);
+  }
+
+  cartSummary.addEventListener('click', () => {
+    cartModal.style.display = 'flex';
+    renderCartModal();
+  });
+
+  closeBtn.addEventListener('click', () => {
+    cartModal.style.display = 'none';
+  });
+
+  window.addEventListener('click', e => {
+    if(e.target === cartModal) {
+      cartModal.style.display = 'none';
+    }
+  });
+
+  paymentButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      paymentButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedPayment = btn.getAttribute('data-payment');
+      updateFinalizeButton();
+    });
+  });
+
+  [enderecoRua, enderecoNumero, enderecoBairro, enderecoCidade, enderecoMunicipio, nomeSolicitante].forEach(input => {
+    input.addEventListener('input', updateFinalizeButton);
+  });
+
+  finalizeBtn.addEventListener('click', () => {
+    const items = Object.entries(cart).map(([productId, qty]) => {
+      const product = products.find(p => p.id === productId);
+      return `${product.name} - ${qty}x ${formatPrice(product.price)} = ${formatPrice(product.price * qty)}`;
+    }).join('\n');
+
+    const total = Object.entries(cart).reduce((sum, [productId, qty]) => {
+      const product = products.find(p => p.id === productId);
+      return sum + (product.price * qty);
+    }, 0);
+
+    const endereco = `${enderecoRua.value}, ${enderecoNumero.value}, ${enderecoBairro.value}, ${enderecoCidade.value}`;
+    const referencia = enderecoReferencia.value ? `\nReferência: ${enderecoReferencia.value}` : '';
+
+    const message = `🛒 *PEDIDO CUNHA'SPEL*\n\n` +
+      `👤 *Cliente:* ${nomeSolicitante.value}\n\n` +
+      `📦 *Produtos:*\n${items}\n\n` +
+      `💰 *Total:* ${formatPrice(total)}\n\n` +
+      `📍 *Endereço:* ${endereco}${referencia}\n\n` +
+      `💳 *Pagamento:* ${selectedPayment}`;
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  });
+
+  window.addToCart = addToCart;
+  window.removeFromCart = removeFromCart;
+
+  loadProducts();
+  loadCart();
+  renderCatalog();
+})();
+</script>
+</body>
+</html>
